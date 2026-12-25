@@ -1,0 +1,28 @@
+{
+  "name": "migonglan-crm",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "node server/index.js",
+    "demo": "node server/index.js --demo",
+    "build": "vite build",
+    "start": "node server/index.js --production"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "element-plus": "^2.10.5",
+    "exceljs": "4.4.0",
+    "express": "^5.1.0",
+    "pdfkit": "0.17.2",
+    "sharp": "0.34.5",
+    "vant": "^4.9.21",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.5",
+    "vite": "^8.0.0"
+  }
+}

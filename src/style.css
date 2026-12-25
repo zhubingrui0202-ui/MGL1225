@@ -1,0 +1,219 @@
+/* 两端共用店标的蓝色系。按钮用操作蓝，浅色底用于区分资料和状态。 */
+:root {
+  --ink: #213e60;
+  --heading: #164882;
+  --body-subtle: #365477;
+  --muted: #526e8d;
+  --disabled: #6d87a2;
+  --blue: #0066cc;
+  --focus: #0071e3;
+  --paper: #fff;
+  --canvas: #eff7ff;
+  --pearl: #f5faff;
+  --sky: #e6f2ff;
+  --line: #d4e5f6;
+  --divider: #e6eff8;
+  --chip: #bed3e9;
+  --frost: rgb(239 247 255 / 90%);
+  --warm-glass: rgb(255 252 245 / 82%);
+  --overlay: rgb(48 105 166 / 19%);
+  --tint-blue: #dcebff;
+  --text-blue: #1558ad;
+  --text-mint: #17695f;
+  --tint-gold: #ffedd1;
+  --text-gold: #8b4b0d;
+  --tint-violet: #f1eaff;
+  --text-violet: #6541a1;
+  --review-bg: #ffe3c5;
+  --review-text: #903a0a;
+  --danger: #b64037;
+  color-scheme: light;
+  scrollbar-color: #799bbc var(--pearl);
+  --pill: 9999px;
+  --card: 18px;
+  --control: 8px;
+  --label: 5px;
+  --text-font: "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --display-font: "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font: 400 17px/1.47 var(--text-font);
+  letter-spacing: -.374px;
+  color: var(--ink);
+  background: var(--canvas);
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3, h4 { color: var(--heading); font-family: var(--display-font); font-weight: 600; line-height: 1.19; letter-spacing: -.28px; }
+h1 { font-size: 40px; line-height: 1.1; }
+h2 { font-size: 28px; }
+h3 { font-size: 21px; }
+strong { font-weight: 600; }
+#app { container-type: inline-size; font: inherit; font-family: var(--text-font); color: var(--ink); }
+html[data-area="mobile"] #app { max-width: 480px; margin-inline: auto; }
+html:has(dialog[open]) { overflow: hidden; }
+body button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+body button {
+  padding: 0; background: none; border: 0; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#app button { transition: transform .14s ease, background-color .14s ease, color .14s ease; }
+#app button:enabled:active { transform: scale(.95); }
+#app button:disabled { opacity: .48; cursor: default; }
+#app button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  #app button { transition: none; }
+  #app button:enabled:active { transform: none; }
+}
+#app .primary-action, #app .secondary-action {
+  display: inline-flex; justify-content: center; align-items: center; gap: 6px;
+  min-height: 44px; min-width: 44px; height: auto; margin: 0;
+  padding: 10px 22px; border-radius: var(--pill); border: 1px solid var(--blue);
+  color: var(--paper); background: var(--blue); box-shadow: none;
+  font: 400 17px/1.3 var(--text-font); letter-spacing: -.374px; white-space: nowrap;
+}
+#app .secondary-action { color: var(--blue); background: var(--paper); }
+#app .primary-action:hover { background: var(--focus); border-color: var(--focus); }
+#app .secondary-action:hover { background: var(--canvas); }
+.staff-page {
+  --staff-header-height: calc(44px + env(safe-area-inset-top));
+  --el-color-primary: var(--blue);
+  --van-primary-color: var(--blue);
+  --van-font-size-md: 17px;
+  --van-font-bold: 600;
+  --el-font-family: var(--text-font);
+  --el-font-size-base: 17px;
+  --el-text-color-primary: var(--ink);
+  --el-text-color-regular: var(--ink);
+  --el-text-color-placeholder: var(--muted);
+  --el-border-color: var(--line);
+  --el-border-radius-base: var(--control);
+}
+.staff-page .avatar {
+  display: grid; place-items: center; flex: none; border-radius: 50%;
+  width: 40px; height: 40px; color: var(--text-blue); background: var(--tint-blue);
+  font-size: 17px; font-weight: 600;
+}
+.staff-page .membership, .staff-page span.review {
+  display: inline-flex; align-items: center; padding: 3px 8px; border-radius: var(--label);
+  font-size: 14px; line-height: 1.43; letter-spacing: -.224px;
+}
+.staff-page .membership { font-size: 12px; white-space: nowrap; border: 1px solid transparent; }
+.staff-page [data-membership] { color: var(--body-subtle); background: var(--canvas); }
+.staff-page .membership[data-membership="散客"] { background: var(--paper); border-color: var(--chip); }
+.staff-page [data-membership="共创人"] { color: var(--text-gold); background: var(--tint-gold); }
+.staff-page [data-membership="蓝会员"] { color: var(--text-blue); background: var(--tint-blue); }
+.staff-page [data-membership="SVIP"] { color: var(--text-violet); background: var(--tint-violet); }
+.staff-page span.review { color: var(--review-text); background: var(--review-bg); font-size: 12px; white-space: nowrap; }
+.staff-page dialog {
+  background: var(--paper); color: var(--ink); padding: 0; border: 0; box-shadow: none;
+  overflow: hidden; max-width: 100%; max-height: 100dvh;
+}
+.staff-page dialog::backdrop { background: var(--overlay); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.staff-page dialog header, .staff-page dialog footer {
+  background: var(--frost);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+.staff-page dialog button { font-family: var(--text-font); }
+@container (max-width: 600px) {
+  .staff-page { --staff-header-height: calc(88px + env(safe-area-inset-top)); }
+}
+@container (max-width: 640px) {
+  h1, h2 { font-size: 34px; }
+  #app .primary-action, #app .secondary-action { padding: 10px 17px; }
+}
+@container (max-width: 419px) {
+  h1, h2 { font-size: 28px; }
+  #app .primary-action, #app .secondary-action { padding-inline: 14px; }
+}
+
+/* 保留两张书店原图的构图。竖版留出拱窗，横版在书架一侧放登录区。 */
+@media (min-width: 481px) {
+  html[data-area="mobile"] #app:has(.login) { max-width: clamp(360px, 55.5svh, 480px); }
+}
+@media (min-width: 540px) and (max-width: 960px) and (max-height: 480px) {
+  html[data-area="mobile"] #app:has(.login) { max-width: none; }
+}
+.login {
+  --control-height: 48px;
+  position: relative; isolation: isolate;
+  min-height: 100vh; min-height: max(540px, 100svh);
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+  padding: 112px 0 max(20px, env(safe-area-inset-bottom), min(8svh, 46svh - 298px));
+  background: var(--canvas) url('./assets/bookstore-portrait.png') center 25% / cover no-repeat;
+}
+.login .login-brand {
+  position: absolute; top: max(4svh, env(safe-area-inset-top) + 8px); inset-inline: 0;
+  justify-content: center;
+}
+.login .login-brand img { width: min(54cqw, 30svh); }
+.login .login-brand span { display: none; }
+.login-panel {
+  width: min(91%, 420px); padding: 28px min(6cqw, 32px) 32px;
+  text-align: center; border: 1px solid rgb(255 255 255 / 70%); border-radius: var(--card);
+  background: var(--paper);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .login-panel {
+    background: var(--warm-glass);
+    -webkit-backdrop-filter: saturate(135%) blur(20px);
+    backdrop-filter: saturate(135%) blur(20px);
+  }
+}
+.login .intro { margin-top: 8px; color: var(--body-subtle); }
+.login #login-error { font-weight: 600; color: var(--danger); }
+.login form { display: grid; gap: 12px; padding-top: 24px; }
+.login .van-field__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.login .el-input, .login .van-field {
+  font: 400 17px/1.47 var(--text-font);
+  --el-input-height: calc(var(--control-height) - 2px);
+  --el-input-text-color: var(--ink);
+  --el-input-placeholder-color: var(--muted);
+  --van-field-input-text-color: var(--ink);
+  --van-field-placeholder-text-color: var(--muted);
+}
+.login .el-input__wrapper, .login .van-field {
+  display: flex; align-items: center; min-height: var(--control-height); padding: 0 16px 0 20px;
+  background: var(--paper); border: 1px solid var(--line); box-shadow: none; border-radius: var(--pill);
+}
+.login .el-input__wrapper:hover { box-shadow: none; }
+.login .el-input__wrapper:focus-within, .login .van-field:focus-within {
+  outline: 2px solid var(--focus); outline-offset: -2px; box-shadow: none;
+}
+.login .el-input__inner, .login .van-field__control { font: inherit; letter-spacing: -.374px; }
+.login .el-input .el-icon { font-size: 20px; }
+.login .el-icon svg, .login .van-field svg { display: block; color: var(--muted); fill: currentColor; }
+.login .van-field svg { width: 20px; height: 20px; }
+.login .el-input__prefix-inner > :last-child, .login .van-field__left-icon { margin-right: 12px; }
+.login .van-field__right-icon { padding: 0; margin-right: 0; }
+.eye-button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; border-radius: 50%; }
+#app .login .login-button { width: 100%; height: var(--control-height); margin-top: 8px; }
+@container (width > 60svh) {
+  .login { background-position: center 15%; }
+}
+@container (min-width: 540px) and (width >= 80svh) {
+  .login {
+    --control-height: clamp(48px, 6svh, 54px);
+    min-height: max(390px, 100svh); flex-direction: row;
+    padding: 3svh max(4cqw, 26.85cqw - 232px) 0 0;
+    background-image: url('./assets/bookstore.png'); background-position: 32% 38%;
+  }
+  .login .login-brand { inset-inline: 32.8% auto; transform: translateX(-50%); top: clamp(4svh, 19svh - 8cqw, 7.5svh); }
+  .login .login-brand img { width: min(23cqw, 30svh); }
+  .login-panel { width: min(464px, 46cqw); padding: clamp(24px, 4svh, 48px) min(3.5cqw, 40px); }
+  .login form { padding-top: clamp(20px, 3.1svh, 32px); }
+}
+@container (min-width: 1069px) {
+  .login h1 { font-size: 56px; line-height: 1.07; }
+}
+@container (min-width: 540px) and (width > 180svh) {
+  .login { background-position: left 72%; }
+  .login .login-brand {
+    inset-inline: 5.4% auto; transform: none; top: 5svh; background: var(--warm-glass);
+    backdrop-filter: blur(20px); border-radius: var(--control); padding: 8px 16px;
+  }
+}
+@media (max-height: 730px) {
+  .login-panel { padding-block: 20px 24px; }
+  .login form { padding-top: 16px; gap: 10px; }
+}
